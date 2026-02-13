@@ -58,7 +58,7 @@ seed_user_if_needed
 
 invalid_name=""
 rand4="$(awk 'BEGIN{srand(); printf "%04d", int(rand()*10000)}')"
-valid_phone="010-8$(date +%H%M)-$rand4"
+valid_phone="010-$(date +%M%S)-$rand4"
 invalid_phone="010-1-$rand4"
 
 before_invalid_count=$(docker exec "$DB_CONT" mysql -N -uroot -p"$DB_PASS" -D ontime -e "SELECT COUNT(*) FROM users WHERE phone_number='${invalid_phone}';" 2>/dev/null)
