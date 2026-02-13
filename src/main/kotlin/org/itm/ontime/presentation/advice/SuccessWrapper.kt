@@ -44,9 +44,7 @@ class SuccessWrapper : ResponseBodyAdvice<Any> {
         request: ServerHttpRequest,
         response: ServerHttpResponse
     ): Any? {
-        if (body == null || body.javaClass != Void::class.java) { return null }
-
-        if (!MediaType.APPLICATION_JSON.includes(selectedContentType)) { return null }
+        if (body == null) { return null }
 
         if (body is ProblemDetail) { return body; }
 
@@ -56,6 +54,8 @@ class SuccessWrapper : ResponseBodyAdvice<Any> {
         }
 
         if (body is CommonResponse) { return body }
+
+        if (!MediaType.APPLICATION_JSON.includes(selectedContentType)) { return body }
 
         return CommonResponse.success(body)
     }
