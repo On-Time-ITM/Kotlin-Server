@@ -4,12 +4,14 @@
 1. #1 `[P0] Fix SuccessWrapper null-body regression`
 2. #2 `[P0] Handle DomainException with original HTTP status`
 3. #3 `[P0] Enable Bean Validation provider and block invalid signup persistence`
+4. #4 `[P1] Fix SignUpRequest phone regex escaping`
 
 ## Branch Strategy
 1. `refactor/success-wrapper-payload` -> Issue #1
 2. `refactor/domain-exception-mapping` -> Issue #2
 3. `refactor/validation-provider` -> Issue #3
-4. Integration branch: `refactor/p0-contract-integrity`
+4. `refactor/signup-regex-escape` -> Issue #4
+5. Integration branch: `refactor/p0-contract-integrity`
 
 ## Agent Role Split
 1. DeepSeek (documentation)
@@ -28,9 +30,10 @@
 1. Issue #1 구현/검증/커밋
 2. Issue #2 구현/검증/커밋
 3. Issue #3 구현/검증/커밋
-4. 통합 회귀 테스트 + measure-after
-5. ADR before/after/diff 업데이트
-6. 최종 README, report/handoff/package 정리
+4. Issue #4 구현/검증/커밋
+5. 통합 회귀 테스트 + measure-after
+6. ADR before/after/diff 업데이트
+7. 최종 README, report/handoff/package 정리
 
 ## Context Budget Rule
 1. LLM 컨텍스트 사용량이 70%를 넘기면 즉시 compact + handoff 문서 생성

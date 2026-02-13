@@ -34,3 +34,25 @@
 - `POST /api/v1/auth/signup` 정상 요청: `200`, `size_download=0`, `content_length=0`
 - `POST /api/v1/auth/login` 정상 요청: `200`, `size_download=0`, `content_length=0`
 - 기준 파일: `/Users/saeyeonn/Desktop/Project/ontime/perf/results/measure-before-20260213-151613.md`
+
+## 적용 내용
+- `SuccessWrapper` 조기 반환 조건을 `body == null`로 제한
+- `ProblemDetail`/스트리밍/이미 래핑된 응답은 그대로 통과
+- JSON 이외 콘텐츠 타입은 `null`이 아니라 원본 `body`를 반환하도록 수정
+- 코드 위치:
+- `/Users/saeyeonn/Desktop/Project/ontime/src/main/kotlin/org/itm/ontime/presentation/advice/SuccessWrapper.kt:47`
+- `/Users/saeyeonn/Desktop/Project/ontime/src/main/kotlin/org/itm/ontime/presentation/advice/SuccessWrapper.kt:58`
+- `/Users/saeyeonn/Desktop/Project/ontime/src/test/kotlin/org/itm/ontime/presentation/ApiContractRegressionTest.kt:44`
+
+## After 수치 (실측)
+- 측정 명령: `/Users/saeyeonn/Desktop/Project/ontime/perf/measure-after.sh`
+- 기준 파일: `/Users/saeyeonn/Desktop/Project/ontime/perf/results/measure-after-20260213-152938.md`
+- `POST /api/v1/auth/signup` 정상 요청: `200`, `size_download=960`
+- `POST /api/v1/auth/login` 정상 요청: `200`, `size_download=962`
+- 회귀 테스트: `./gradlew test --tests 'org.itm.ontime.presentation.ApiContractRegressionTest'` 통과
+
+## Diff (Before -> After)
+- `signup_valid size_download`: `0 -> 960` (응답 본문 복구)
+- `login_seed_user size_download`: `0 -> 962` (응답 본문 복구)
+- `signup_valid status`: `200 -> 200` (상태코드 유지)
+- `login_seed_user status`: `200 -> 200` (상태코드 유지)

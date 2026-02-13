@@ -39,3 +39,26 @@
 - 빌드 파일 validation 의존성 참조 수: `0`
 - 잘못된 전화번호 저장 증가량(delta): `+1`
 - 기준 파일: `/Users/saeyeonn/Desktop/Project/ontime/perf/results/measure-before-20260213-151613.md`
+
+## 적용 내용
+- `build.gradle.kts`에 validation starter 추가
+- 잘못된 signup payload의 `400` 응답을 검증하는 회귀 테스트 추가
+- `SignUpRequest` 전화번호 정규식 이스케이프 오류 수정(유효 입력 false-negative 제거, 관련 이슈 `#4`)
+- 코드 위치:
+- `/Users/saeyeonn/Desktop/Project/ontime/build.gradle.kts:35`
+- `/Users/saeyeonn/Desktop/Project/ontime/src/main/kotlin/org/itm/ontime/presentation/dto/request/auth/SignUpRequest.kt:12`
+- `/Users/saeyeonn/Desktop/Project/ontime/src/test/kotlin/org/itm/ontime/presentation/ApiContractRegressionTest.kt:63`
+
+## After 수치 (실측)
+- 측정 명령: `/Users/saeyeonn/Desktop/Project/ontime/perf/measure-after.sh`
+- 기준 파일: `/Users/saeyeonn/Desktop/Project/ontime/perf/results/measure-after-20260213-152938.md`
+- validation 의존성 참조 수: `1`
+- invalid phone persisted delta: `0`
+- `signup_invalid_phone_distribution (20 requests)`: `400=20`
+- `signup_valid`: `200`, `size_download=960`
+- 회귀 테스트: `./gradlew test --tests 'org.itm.ontime.presentation.ApiContractRegressionTest'` 통과
+
+## Diff (Before -> After)
+- validation 의존성 참조 수: `0 -> 1`
+- invalid phone persisted delta: `+1 -> 0`
+- invalid signup 상태 분포: `500=20 -> 400=20`

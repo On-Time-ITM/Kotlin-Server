@@ -35,3 +35,23 @@
 - `GET /api/v1/meeting/list/{missingUserId}`: 단건 `500`
 - 동일 시나리오 20회 분포: `500=20`
 - 기준 파일: `/Users/saeyeonn/Desktop/Project/ontime/perf/results/measure-before-20260213-151613.md`
+
+## 적용 내용
+- `GlobalExceptionHandler`에 `@ExceptionHandler(DomainException::class)` 추가
+- 도메인 예외는 `ex.body`를 그대로 반환해 선언된 HTTP status를 보존
+- 코드 위치:
+- `/Users/saeyeonn/Desktop/Project/ontime/src/main/kotlin/org/itm/ontime/application/error/GlobalExceptionHandler.kt:146`
+- `/Users/saeyeonn/Desktop/Project/ontime/src/main/kotlin/org/itm/ontime/application/error/GlobalExceptionHandler.kt:149`
+- `/Users/saeyeonn/Desktop/Project/ontime/src/test/kotlin/org/itm/ontime/presentation/ApiContractRegressionTest.kt:55`
+
+## After 수치 (실측)
+- 측정 명령: `/Users/saeyeonn/Desktop/Project/ontime/perf/measure-after.sh`
+- 기준 파일: `/Users/saeyeonn/Desktop/Project/ontime/perf/results/measure-after-20260213-152938.md`
+- `meeting_list_missing_user`: 단건 `404`
+- `meeting_list_missing_user_distribution (20 requests)`: `404=20`
+- 회귀 테스트: `./gradlew test --tests 'org.itm.ontime.presentation.ApiContractRegressionTest'` 통과
+
+## Diff (Before -> After)
+- 단건 상태코드: `500 -> 404`
+- 20회 분포: `500=20 -> 404=20`
+- `500` 비율: `100% -> 0%`

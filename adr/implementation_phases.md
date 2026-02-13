@@ -15,6 +15,9 @@
 3. `ADR-0013-validation-provider-missing.md`  
 우선순위: P0  
 이유: 잘못된 입력이 DB에 저장되어 데이터 무결성이 직접 훼손됨.
+4. `Issue #4 (SignUp phone regex escape fix)`  
+우선순위: P1  
+이유: validation 활성화 이후 유효 입력까지 거절되는 false-negative를 제거해야 운영 영향이 줄어듦.
 
 ## Phase 1 - 기존 성능/안정성 ADR 실행
 1. `ADR-0010-load-test-baseline.md`
