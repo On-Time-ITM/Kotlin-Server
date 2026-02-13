@@ -1,10 +1,9 @@
 plugins {
-    kotlin("jvm") version "1.9.20"  // 버전 다운그레이드
-    kotlin("plugin.spring") version "1.9.20"
-    kotlin("plugin.jpa") version "1.9.20"
-    id("org.springframework.boot") version "3.2.0"  // 안정화된 버전으로 변경
-    id("io.spring.dependency-management") version "1.1.4"
-    id("org.asciidoctor.jvm.convert") version "3.3.2"
+    kotlin("jvm") version "1.9.25"
+    kotlin("plugin.spring") version "1.9.25"
+    kotlin("plugin.jpa") version "1.9.25"
+    id("org.springframework.boot") version "3.5.4"
+    id("io.spring.dependency-management") version "1.1.7"
 }
 
 group = "org.itm"
@@ -24,43 +23,60 @@ configurations {
 
 repositories {
     mavenCentral()
-    maven { url = uri("https://repo.spring.io/milestone") }
+//    maven { url = uri("https://repo.spring.io/milestone") }
 }
 
 extra["snippetsDir"] = file("build/generated-snippets")
 
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("org.springframework.boot:spring-boot-starter-oauth2-authorization-server")
-    implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
-    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
-    implementation("org.springframework.boot:spring-boot-starter-security")
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-    runtimeOnly("com.mysql:mysql-connector-j")
-    developmentOnly("org.springframework.boot:spring-boot-devtools")
-    developmentOnly("org.springframework.boot:spring-boot-docker-compose")
-    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testImplementation("org.springframework.restdocs:spring-restdocs-mockmvc")
-    testImplementation("org.springframework.security:spring-security-test")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    implementation("com.github.f4b6a3:ulid-creator:5.2.0")
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0")
-    implementation("io.jsonwebtoken:jjwt-api:0.11.5")
-    runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")
-    runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.5")
-    implementation("com.aallam.openai:openai-client:3.6.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor:1.7.3")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactive:1.7.3")
-    implementation("io.ktor:ktor-client-cio:2.3.2")
-    implementation("org.springframework:spring-webflux")
-    implementation("io.projectreactor.netty:reactor-netty")
-    implementation("com.google.firebase:firebase-admin:9.2.0")
-    implementation("com.fasterxml.jackson.core:jackson-core:2.16.1")
+    dependencies {
+        implementation("org.springframework.boot:spring-boot-starter-web")          // MVC
+        implementation("org.springframework.boot:spring-boot-starter-validation")
+        implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+        implementation("org.springframework.boot:spring-boot-starter-security")
+        implementation("org.springframework.boot:spring-boot-starter-actuator")
+        implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
+        implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
+        implementation("org.springframework.boot:spring-boot-starter-oauth2-authorization-server")
+        // ↑ Boot 3.5에서 Authorization Server starter도 BOM으로 관리됨
 
+        implementation("org.jetbrains.kotlin:kotlin-reflect")
+        runtimeOnly("com.mysql:mysql-connector-j")
+
+        developmentOnly("org.springframework.boot:spring-boot-devtools")
+        developmentOnly("org.springframework.boot:spring-boot-docker-compose")
+        annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
+
+        testImplementation("org.springframework.boot:spring-boot-starter-test")
+        testImplementation("org.springframework.security:spring-security-test")
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+        // ULID
+        implementation("com.github.f4b6a3:ulid-creator:5.2.0")
+
+        // OpenAPI (springdoc) — Boot 3.5 + Spring 6.2 호환 버전
+        implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.7.0")
+
+        // JWT (jjwt) — 0.11.5는 Boot/Jackson 2.17.x와 호환
+        implementation("io.jsonwebtoken:jjwt-api:0.11.5")
+        runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")
+        runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.5")
+
+        // Firebase Admin (OK)
+        implementation("com.google.firebase:firebase-admin:9.2.0")
+
+        // 코루틴
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor:1.8.1")
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactive:1.8.1")
+
+        // Ktor client (필요 시만)
+        implementation("io.ktor:ktor-client-cio:2.3.12")
+
+        // implementation("org.springframework:spring-webflux")
+        // implementation("io.projectreactor.netty:reactor-netty")
+    }
 }
 
 dependencyManagement {
@@ -85,9 +101,4 @@ tasks.withType<Test> {
 
 tasks.test {
     outputs.dir(project.extra["snippetsDir"]!!)
-}
-
-tasks.asciidoctor {
-    inputs.dir(project.extra["snippetsDir"]!!)
-    dependsOn(tasks.test)
 }
