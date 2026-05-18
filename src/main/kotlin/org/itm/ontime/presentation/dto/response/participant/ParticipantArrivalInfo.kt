@@ -1,4 +1,4 @@
-package org.itm.ontime.presentation.dto.common
+package org.itm.ontime.presentation.dto.response.participant
 
 import io.swagger.v3.oas.annotations.media.Schema
 import org.itm.ontime.domain.participant.ParticipantArrival

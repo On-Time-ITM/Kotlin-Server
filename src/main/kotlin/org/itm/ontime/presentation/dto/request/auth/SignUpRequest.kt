@@ -9,7 +9,7 @@ data class SignUpRequest(
     @Schema(description = "User phone number", example = "010-1234-5678")
     @field:NotBlank(message = "Phone number is required")
     @field:Pattern(
-        regexp = "^010-\\\\d{4}-\\\\d{4}\$",
+        regexp = "^010-\\d{4}-\\d{4}$",
         message = "Phone number must be in format: 010-XXXX-XXXX"
     )
     val phoneNumber: String,
